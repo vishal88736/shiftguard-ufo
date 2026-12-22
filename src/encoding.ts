@@ -151,7 +151,7 @@ export function decodePath(text: string): string {
  * @returns decoded string
  */
 export function decodeQueryKey(text: string): string {
-  return decode(text.replace(PLUS_RE, " "));
+  return decode(text.replaceAll(PLUS_RE, " "));
 }
 
 /**
