@@ -110,7 +110,7 @@ export function encodePath(text: string | number): string {
  * @returns encoded string
  */
 export function encodeParam(text: string | number): string {
-  return encodePath(text).replace(SLASH_RE, "%2F");
+  return encodePath(text).replaceAll(SLASH_RE, "%2F");
 }
 
 /**
