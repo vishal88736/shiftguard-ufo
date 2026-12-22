@@ -60,7 +60,7 @@ export function encodeQueryValue(input: QueryValue): string {
   return (
     encode(typeof input === "string" ? input : JSON.stringify(input))
       // Encodes the space as +, encode the + to differentiate it from the space
-      .replace(PLUS_RE, "%2B")
+      .replaceAll(PLUS_RE, "%2B")
       .replace(ENC_SPACE_RE, "+")
       .replace(HASH_RE, "%23")
       .replace(AMPERSAND_RE, "%26")
