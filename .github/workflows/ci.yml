@@ -1,5 +1,6 @@
 name: Verify and scan
 on:
+  workflow_dispatch:
   push:
     branches: [main]
   pull_request:
@@ -9,7 +10,7 @@ permissions:
   contents: read
 jobs:
   check:
-    if: github.repository == 'vishal88736/shiftguard-ufo' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+    if: github.repository == 'vishal88736/shiftguard-ufo' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
