@@ -71,7 +71,7 @@ export function parseURL(input = "", defaultProto?: string): ParsedURL {
 
   const [, protocol = "", auth, hostAndPath = ""] =
     input
-      .replace(/\\/g, "/")
+      .replaceAll(/\\/, "/")
       .match(/^[\s\0]*([\w+.-]{2,}:)?\/\/([^/@]+@)?(.*)/) || [];
 
   // eslint-disable-next-line prefer-const
