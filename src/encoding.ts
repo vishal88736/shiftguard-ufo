@@ -79,7 +79,7 @@ export function encodeQueryValue(input: QueryValue): string {
  * @param text - string to encode
  */
 export function encodeQueryKey(text: string | number): string {
-  return encodeQueryValue(text).replace(EQUAL_RE, "%3D");
+  return encodeQueryValue(text).replaceAll(EQUAL_RE, "%3D");
 }
 
 /**
