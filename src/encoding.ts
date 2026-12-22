@@ -163,7 +163,7 @@ export function decodeQueryKey(text: string): string {
  * @returns decoded string
  */
 export function decodeQueryValue(text: string): string {
-  return decode(text.replace(PLUS_RE, " "));
+  return decode(text.replaceAll(PLUS_RE, " "));
 }
 
 /**
