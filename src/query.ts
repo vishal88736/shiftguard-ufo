@@ -50,7 +50,7 @@ export function parseQuery<T extends ParsedQuery = ParsedQuery>(
   // TODO: Use new EmptyObject() instead of Object.create(null) for better performance in next major version
   // https://github.com/unjs/ufo/pull/290
   const object: ParsedQuery = Object.create(null);
-  if (parametersString[0] === "?") {
+  if (parametersString.startsWith("?")) {
     parametersString = parametersString.slice(1);
   }
   for (const parameter of parametersString.split("&")) {
