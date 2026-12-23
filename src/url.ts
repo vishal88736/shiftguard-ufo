@@ -58,7 +58,7 @@ export class $URL implements URL {
   }
 
   get isAbsolute() {
-    return this.hasProtocol || this.pathname[0] === "/";
+    return this.hasProtocol || this.pathname.startsWith("/");
   }
 
   get search(): string {
