@@ -223,7 +223,7 @@ export function parseFilename(
 ): string | undefined {
   const { pathname } = parseURL(input);
   const matches = opts?.strict
-    ? pathname.match(FILENAME_STRICT_REGEX)
+    ? FILENAME_STRICT_REGEX.exec(pathname)
     : pathname.match(FILENAME_REGEX);
   return matches ? matches[1] : undefined;
 }
